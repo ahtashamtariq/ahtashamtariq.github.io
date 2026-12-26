@@ -1,0 +1,187 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/urbanist";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --color-highlight: var(--highlight);
+    --font-heading: 'Instrument Serif', Georgia, serif;
+    --color-glow: var(--glow);
+    --font-sans: 'Urbanist Variable', sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* One dark theme with an orange accent. */
+:root {
+    color-scheme: dark;
+    --background: #151312;
+    --foreground: #faf7f4;
+    --card: #ffffff0d;
+    --card-foreground: #faf7f4;
+    --popover: #1f1c1a;
+    --popover-foreground: #faf7f4;
+    --secondary: #ffffff14;
+    --secondary-foreground: #faf7f4;
+    --muted: #ffffff0f;
+    --muted-foreground: #b9b1aa;
+    --accent: #ffffff14;
+    --accent-foreground: #faf7f4;
+    --border: #ffffff1f;
+    --input: #ffffff2b;
+    --primary: #ff8a3d;
+    --primary-foreground: #1a0d03;
+    --ring: #ff8a3d;
+    --glow: #ff8a3d;
+    --destructive: oklch(0.6 0.22 27);
+    --radius: 1rem;
+}
+
+/* Sections marked "dark" sit a shade deeper, so they stand apart from the page. */
+:is(section, footer, header).dark { --background: #0e0c0b; }
+
+/* Accent color for text. */
+:root { --highlight: #ff8a3d; }
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+@layer base {
+  h1, h2, h3 { @apply font-heading text-balance; font-synthesis: none; }
+  section[id] { scroll-margin-top: 5rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+}
+
+/* Subtle accent glow for cards, buttons and highlights. */
+@utility glow {
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--glow) 25%, transparent),
+    0 8px 40px -12px color-mix(in oklch, var(--glow) 45%, transparent);
+}
+
+/* Frosted glass panel. */
+@utility glass {
+  background: color-mix(in oklch, var(--foreground) 6%, transparent);
+  border: 1px solid color-mix(in oklch, var(--foreground) 14%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.aurora-blob {
+  position: absolute;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, color-mix(in oklch, var(--glow) 22%, transparent), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aurora-blob { animation: aurora-drift 18s ease-in-out infinite alternate; }
+}
+
+@keyframes aurora-drift {
+  to { transform: translate3d(-6rem, 4rem, 0) scale(1.2); }
+}
+
+.slide-timer {
+  animation: slide-timer linear forwards;
+}
+
+@keyframes slide-timer {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Floating contact buttons: pop in, then drift gently up and down. */
+@media (prefers-reduced-motion: no-preference) {
+  .float-button {
+    animation:
+      float-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay) both,
+      float-bob 3.2s ease-in-out calc(var(--delay) + 0.5s) infinite;
+  }
+  /* A soft ring that spreads out from the button now and then. */
+  .float-ring {
+    animation: float-ring 2.8s ease-out 1.5s infinite;
+  }
+}
+
+@keyframes float-in {
+  from { opacity: 0; scale: 0.4; }
+}
+@keyframes float-bob {
+  50% { translate: 0 -6px; }
+}
+@keyframes float-ring {
+  0% { opacity: 0.6; scale: 1; }
+  60%, 100% { opacity: 0; scale: 1.7; }
+}
+
+/* The serif has one weight: keep headings from being faked bold, and slant the accent words. */
+.font-heading { font-synthesis: none; }
+h2 .text-highlight, h1 .text-highlight { font-style: italic; }
+
+/* Glowing panel used for feature cards, the pop-up and the contact form. */
+@utility panel {
+  background: linear-gradient(160deg, color-mix(in oklch, var(--glow) 12%, transparent), color-mix(in oklch, var(--foreground) 3%, transparent) 45%);
+  border: 1px solid color-mix(in oklch, var(--glow) 26%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in oklch, var(--foreground) 8%, transparent), 0 24px 60px -36px color-mix(in oklch, var(--glow) 60%, transparent);
+}
+
+/* The page stays still while a pop-up is open. */
+html:has(dialog[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .modal[open] { animation: modal-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .modal[open]::backdrop { animation: fade-in 0.3s ease both; }
+  .tool-tile { animation: float-bob 4.5s ease-in-out var(--delay) infinite; }
+}
+@keyframes modal-in { from { opacity: 0; translate: 0 40px; scale: 0.94; } }
+@keyframes fade-in { from { opacity: 0; } }
