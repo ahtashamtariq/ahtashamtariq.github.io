@@ -15,7 +15,7 @@ export const profile = {
   formKey: '2834f412-15ee-42ae-a191-dc7004f4a862',
   photo: 'headshot.webp', // A file in public/.
   about: [
-    'I am a Senior Business Analyst and Technical Project Manager with 4+ years of experience delivering digital products across FinTech, SaaS, AI and Healthcare. My work brings business strategy, technology and cross-functional teams together to deliver web and mobile products.',
+    'I am a Senior Business Analyst and Technical Project Manager with 4+ years of experience delivering digital products across FinTech, SaaS, AI, Healthcare and E-commerce. My work brings business strategy, technology and cross-functional teams together to deliver web and mobile products.',
     'I have led client discovery, defined product requirements, managed Agile delivery and coordinated releases from initial planning through UAT and deployment. I focus on understanding business challenges, setting clear priorities and helping teams deliver products that meet user needs and business objectives.',
     'I have managed multiple projects at the same time, with teams of 25+ members at peak.',
     'I am open to technical, IT and software project management, product management, Product Owner, business analysis, technical delivery and Scrum Master roles in Islamabad, Rawalpindi, Lahore, remote, or with international teams.',
@@ -31,7 +31,7 @@ export const experience = [
     points: [
       'Define business and functional requirements for Mubasher Info across web, Android and iOS.',
       'Translate stakeholder needs into Jira user stories, acceptance criteria and REST API requirements.',
-      'Define financial chart, company comparison and market alert requirements.',
+      'Define financial chart, company comparison, watchlist, guest journey and market alert requirements.',
       'Coordinate priorities across product, engineering, design, QA and DevOps.',
       'Validate AI News Summary, AI Watchlist Summary and Chart Analysis during UAT.',
       'Coordinate defect resolution, mobile release checks and production verification.',
@@ -350,72 +350,66 @@ export const services = [
 
 export const skills: [string, string[]][] = [
   [
-    "Business analysis",
+    'Business analysis',
     [
-      "Business requirements gathering",
-      "Business process analysis",
-      "Process mapping",
-      "Gap analysis",
-      "BRD / FRD / PRD documentation",
-      "Functional specifications",
-      "User stories and acceptance criteria",
-      "REST API requirements"
-    ]
+      'Business requirements gathering',
+      'Stakeholder discovery',
+      'Business process analysis',
+      'Process mapping and gap analysis',
+      'BRD, FRD and PRD documentation',
+      'Functional specifications',
+      'User stories and acceptance criteria',
+      'User journey and workflow mapping',
+      'REST API requirements',
+      'Requirements validation',
+    ],
   ],
   [
-    "Project management",
+    'Project management',
     [
-      "Technical and software project management",
-      "Project planning",
-      "Agile and Scrum",
-      "SDLC",
-      "Sprint planning",
-      "Risk management",
-      "Scope and change management",
-      "Dependency management",
-      "Stakeholder management",
-      "Release management",
-      "Cross-functional team coordination"
-    ]
+      'Technical and software project management',
+      'Project planning and delivery tracking',
+      'Agile and Scrum',
+      'Software development lifecycle (SDLC)',
+      'Sprint planning and reviews',
+      'Risk and dependency management',
+      'Scope and change management',
+      'Stakeholder communication',
+      'Cross-functional team coordination',
+      'Release and handover management',
+    ],
   ],
   [
-    "Product management",
+    'Product management',
     [
-      "Product discovery",
-      "Product strategy",
-      "Roadmap planning",
-      "MVP planning",
-      "Feature prioritization",
-      "Product backlog management",
-      "User journey mapping",
-      "Product lifecycle management"
-    ]
+      'Product ownership',
+      'Product discovery and strategy',
+      'Product roadmap planning',
+      'MVP scope planning',
+      'Feature prioritization',
+      'Product backlog management',
+      'User journey mapping',
+      'Product lifecycle management',
+      'Feature requirements and validation',
+    ],
   ],
   [
-    "Technical and quality",
+    'Technical and quality',
     [
-      "Web and mobile software delivery",
-      "API integration coordination",
-      "UAT",
-      "QA coordination",
-      "AI feature validation",
-      "Release readiness"
-    ]
+      'Web, Android and iOS delivery',
+      'REST API integration coordination',
+      'User acceptance testing (UAT)',
+      'QA and defect coordination',
+      'Release readiness and production verification',
+      'AI feature requirements and validation',
+      'FinTech and financial data workflows',
+      'SaaS and healthcare product delivery',
+    ],
   ],
   [
-    "Tools",
-    [
-      "Jira",
-      "Confluence",
-      "Notion",
-      "ClickUp",
-      "Asana",
-      "Trello",
-      "Figma",
-      "Postman",
-      "Microsoft Excel"
-    ]
-  ]
+    'Tools',
+    ['Jira', 'Confluence', 'Figma', 'Postman', 'Notion', 'ClickUp', 'Asana', 'Trello', 'Microsoft Excel', 'Git'],
+  ],
 ]
 
 export const education = [
