@@ -11,6 +11,8 @@ export const profile = {
   phone: '+92 349 984 5160', // Set to '' to hide it.
   linkedin: 'https://www.linkedin.com/in/ahtasham-tariq-439142402/',
   cv: 'Ahtasham-Tariq-Resume.pdf', // A file in public/.
+  // Web3Forms access key, used by the contact form. It is made to be public.
+  formKey: '2834f412-15ee-42ae-a191-dc7004f4a862',
   photo: 'headshot.webp', // A file in public/.
   about: [
     'I am a Senior Business Analyst and Technical Project Manager with 4+ years of experience delivering digital products across FinTech, SaaS, AI and Healthcare. My work brings business strategy, technology and cross-functional teams together to deliver web and mobile products.',

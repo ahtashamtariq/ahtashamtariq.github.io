@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 
 /** Call, WhatsApp and email buttons that stay on the right while the visitor scrolls. */
 export function FloatingContact() {
-  // On phones the buttons would cover the introduction, and the contact section
+  // On smaller screens the buttons would cover content, and the contact section
   // already has its own, so they step aside in both places.
   const [tucked, setTucked] = useState(true)
   useEffect(() => {
@@ -36,7 +36,7 @@ export function FloatingContact() {
   ]
 
   return (
-    <ul aria-label="Quick contact" className={cn('transition-opacity duration-300 fixed right-3 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-20 flex flex-col gap-3 sm:right-5', tucked && 'max-sm:invisible max-sm:opacity-0')}>
+    <ul aria-label="Quick contact" className={cn('transition-opacity duration-300 fixed right-3 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-20 flex flex-col gap-3 sm:right-5', tucked && 'max-xl:invisible max-xl:opacity-0')}>
       {links.map(({ icon: Icon, label, name, href, color, ring }, i) => (
         // Each button starts a little after the one above, so they do not move as one block.
         <li key={label} className="float-button relative" style={{ '--delay': `${0.3 + i * 0.2}s` } as CSSProperties}>
