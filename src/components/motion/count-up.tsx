@@ -1,6 +1,7 @@
 import NumberFlow from '@number-flow/react'
-import { useInView, useReducedMotion } from 'motion/react'
-import { useRef } from 'react'
+import { useInView } from 'motion/react'
+import { useRef, useSyncExternalStore } from 'react'
+import { useReducedMotion } from '@/lib/use-reduced-motion'
 
 /** Counts up to the number at the start of `value` (e.g. "80%") once it is visible. */
 export function CountUp({ value }: { value: string }) {
@@ -9,7 +10,10 @@ export function CountUp({ value }: { value: string }) {
   const reduced = useReducedMotion()
   const [, number, suffix] = value.match(/^(\d+)(.*)$/) ?? []
 
-  if (!number || reduced) return <span>{value}</span>
+  // The built page carries the real number; counting starts once scripts run.
+  const running = useSyncExternalStore(() => () => {}, () => true, () => false)
+
+  if (!number || reduced || !running) return <span ref={ref}>{value}</span>
 
   return (
     <span ref={ref}>

@@ -1,7 +1,8 @@
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
-import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react'
+import { motion, useScroll, useSpring } from 'motion/react'
 import { useEffect } from 'react'
+import { useReducedMotion } from '@/lib/use-reduced-motion'
 
 /** Smooth scrolling plus a thin reading-progress bar. */
 export function ScrollEffects() {

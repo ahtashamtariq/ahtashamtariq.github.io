@@ -20,6 +20,12 @@ Add more UI components with `npx shadcn@latest add <name>`.
 `base: './'` in `vite.config.ts` makes assets work under any repository name.
 If you add client-side routing later, use hash-based routes, since Pages has no SPA fallback.
 
+## Search engines
+
+`npm run build` writes the page content into `dist/index.html`, a page for each project with a `slug`
+in `src/data/content.ts`, `sitemap.xml` and `robots.txt`. The public address comes from `SITE_URL`
+(set by the deploy workflow) and defaults to `https://ahtashamtariq.github.io`.
+
 ## Visitor analytics (Cloudflare Web Analytics)
 
 Private statistics in your Cloudflare dashboard. No counter appears on the site.

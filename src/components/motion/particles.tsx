@@ -1,5 +1,6 @@
-import { useReducedMotion } from 'motion/react'
+import { } from 'motion/react'
 import { useEffect, useRef } from 'react'
+import { useReducedMotion } from '@/lib/use-reduced-motion'
 
 /** Slow drifting dots joined by faint lines. Draws only while on screen. */
 export function Particles() {

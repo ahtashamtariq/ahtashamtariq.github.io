@@ -4,6 +4,7 @@ export type CaseSection = { title: string; text?: string; points?: string[] }
 
 export type Product = {
   name: string
+  slug?: string // Set to give the case study its own page at /projects/<slug>/.
   category: string
   role?: string
   cover: Cover // Drawn art, used when there is no screenshot.

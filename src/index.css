@@ -166,7 +166,7 @@
 
 /* The serif has one weight: keep headings from being faked bold, and slant the accent words. */
 .font-heading { font-synthesis: none; }
-h2 .text-highlight, h1 .text-highlight { font-style: italic; }
+h2 > .text-highlight, h1 > .text-highlight { font-style: italic; }
 
 /* Glowing panel used for feature cards, the pop-up and the contact form. */
 @utility panel {
@@ -185,3 +185,13 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 @keyframes modal-in { from { opacity: 0; translate: 0 40px; scale: 0.94; } }
 @keyframes fade-in { from { opacity: 0; } }
+
+/* The introduction rises into place. It is CSS, so the text paints before any script runs. */
+.hero-enter { animation: hero-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+h1.hero-enter span { text-wrap: balance; }
+@keyframes hero-rise {
+  from { opacity: 0.01; translate: 0 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter { animation: none; }
+}

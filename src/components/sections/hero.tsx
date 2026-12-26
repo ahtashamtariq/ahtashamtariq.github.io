@@ -1,10 +1,11 @@
 import { ArrowUpRight, Download } from 'lucide-react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { motion, useScroll, useTransform } from 'motion/react'
 import { Aurora } from '@/components/motion/aurora'
 import { CountUp } from '@/components/motion/count-up'
 import { Particles } from '@/components/motion/particles'
 import { TypedTitles } from '@/components/motion/typed-titles'
 import { profile } from '@/data/content'
+import { useReducedMotion } from '@/lib/use-reduced-motion'
 
 const titles = [
   'Senior Business Analyst',
@@ -14,14 +15,8 @@ const titles = [
   'Product Owner',
 ]
 const initials = profile.name.split(' ').map((w) => w[0]).join('')
-const ease = [0.22, 1, 0.36, 1] as const
-// Each part of the hero rises into place, one after another. Nothing starts fully
-// hidden, so the page reads as loaded straight away.
-const enter = (delay: number) => ({
-  initial: { opacity: 0.01, y: 34 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, delay: delay / 2, ease },
-})
+// Each part of the hero rises into place, one after another (see .hero-enter).
+const enter = (delay: number) => ({ animationDelay: `${delay / 2}s` })
 
 export function Hero() {
   const reduced = useReducedMotion()
@@ -35,20 +30,22 @@ export function Hero() {
       <Particles />
       <div className="relative mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
         <div className="min-w-0 text-center lg:text-left">
-          <motion.p {...enter(0.05)} className="inline-block rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-sm font-semibold text-highlight">
+          <p style={enter(0.05)} className="hero-enter inline-block rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-sm font-semibold text-highlight">
             {profile.location}
-          </motion.p>
-          <motion.h1 {...enter(0.15)} className="mt-5 text-6xl leading-[0.98] sm:text-7xl lg:text-8xl">
+          </p>
+          <h1 style={enter(0.15)} className="hero-enter mt-5 text-6xl leading-[0.98] sm:text-7xl lg:text-8xl">
             <span className="block text-3xl text-muted-foreground sm:text-4xl">Hello, I’m </span>
             {profile.name.split(' ')[0]} <span className="text-highlight">{profile.name.split(' ').slice(1).join(' ')}.</span>
-          </motion.h1>
-          <motion.div {...enter(0.28)} className="mt-4">
-            <TypedTitles titles={titles} />
-          </motion.div>
-          <motion.p {...enter(0.4)} className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground lg:mx-0">
-            I connect business strategy with technology to deliver impactful digital products across FinTech, SaaS, AI, and Healthcare.
-          </motion.p>
-          <motion.div {...enter(0.52)} className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
+            <span className="mt-4 block leading-tight">
+              {/* The rotating titles are decoration; this is what the heading says. */}
+              <span className="sr-only">, {profile.role}</span>
+              <TypedTitles titles={titles} />
+            </span>
+          </h1>
+          <p style={enter(0.4)} className="hero-enter mx-auto mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground lg:mx-0">
+            I am a Senior Business Analyst and Technical Project Manager in Islamabad, Pakistan, delivering web and mobile products across FinTech, SaaS, AI, and Healthcare.
+          </p>
+          <div style={enter(0.52)} className="hero-enter mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
             <a href="#projects" className="flex items-center gap-1 rounded-full bg-primary px-7 py-3.5 font-semibold text-primary-foreground transition hover:glow motion-safe:hover:-translate-y-0.5">
               Portfolio <ArrowUpRight aria-hidden className="size-4" />
             </a>
@@ -58,10 +55,10 @@ export function Hero() {
             <a href={profile.cv} download className="flex items-center gap-2 rounded-full border border-primary/40 px-7 py-3.5 font-semibold transition hover:bg-primary/15 motion-safe:hover:-translate-y-0.5">
               <Download aria-hidden className="size-4" /> Download CV
             </a>
-          </motion.div>
+          </div>
         </div>
 
-        <motion.div {...enter(0.3)} className="relative mx-auto w-full max-w-sm">
+        <div style={enter(0.3)} className="hero-enter relative mx-auto w-full max-w-sm">
           <div aria-hidden className="absolute -inset-5 rounded-full border border-dashed border-primary/35" />
           <div className="panel relative flex aspect-4/5 items-end justify-center overflow-hidden rounded-t-full rounded-b-3xl">
             <div aria-hidden className="absolute inset-0 bg-[radial-gradient(closest-side_at_50%_90%,color-mix(in_oklch,var(--glow)_40%,transparent),transparent)]" />
@@ -76,7 +73,7 @@ export function Hero() {
             <span className="font-heading text-4xl text-highlight"><CountUp value={profile.experienceYears.replace('years', 'Years')} /></span>
             <span className="border-l pl-3 text-sm font-semibold">Experience</span>
           </p>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

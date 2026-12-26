@@ -1,5 +1,5 @@
-import { useReducedMotion } from 'motion/react'
 import { useEffect, useState } from 'react'
+import { useReducedMotion } from '@/lib/use-reduced-motion'
 
 const TYPE_MS = 65
 const DELETE_MS = 35
@@ -12,7 +12,7 @@ const GAP_MS = 300
  */
 export function TypedTitles({ titles }: { titles: string[] }) {
   const reduced = useReducedMotion()
-  const [{ index, length, deleting }, setState] = useState({ index: 0, length: 0, deleting: false })
+  const [{ index, length, deleting }, setState] = useState({ index: 0, length: titles[0].length, deleting: false }) // The first title is already written.
   const title = titles[index]
 
   useEffect(() => {
@@ -42,15 +42,13 @@ export function TypedTitles({ titles }: { titles: string[] }) {
   }, [index, length, deleting, reduced, title, titles.length])
 
   return (
-    <p className="font-heading text-[clamp(1.25rem,6.5vw,2.5rem)] leading-tight font-bold whitespace-nowrap text-highlight">
-      {/* Screen readers get the whole list once, not each keystroke. */}
-      <span className="sr-only">{titles.join(', ')}</span>
-      <span aria-hidden data-typed>
+    <span aria-hidden className="block font-heading not-italic text-[clamp(1.25rem,6.5vw,2.5rem)] leading-tight font-bold whitespace-nowrap text-highlight">
+      <span data-typed>
         {reduced ? title : title.slice(0, length)}
       </span>
-      {!reduced && <span aria-hidden className="ml-1 inline-block h-[0.9em] w-0.5 animate-pulse bg-current align-[-0.1em]" />}
+      {!reduced && <span className="ml-1 inline-block h-[0.9em] w-0.5 animate-pulse bg-current align-[-0.1em]" />}
       {/* Zero-width space keeps the line height while the title is empty. */}
       {'\u200B'}
-    </p>
+    </span>
   )
 }

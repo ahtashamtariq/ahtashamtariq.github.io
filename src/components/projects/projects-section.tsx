@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils'
 
 function Picture({ project, className }: { project: Product; className?: string }) {
   return project.image ? (
-    <img src={project.image} alt="" loading="lazy" width={800} height={450} className={cn('w-full object-cover object-top', className)} />
+    <img src={project.image} alt={`${project.name} preview`} loading="lazy" width={800} height={450} className={cn('w-full object-cover object-top', className)} />
   ) : (
     <ProjectCover kind={project.cover} />
   )
@@ -18,12 +18,10 @@ function Picture({ project, className }: { project: Product; className?: string 
 /** A clickable project card. The first one is wide, with the picture beside the text. */
 function Card({ project, featured, onOpen }: { project: Product; featured?: boolean; onOpen: () => void }) {
   return (
-    <button
-      type="button"
-      onClick={onOpen}
-      aria-haspopup="dialog"
+    // The heading holds the button, stretched over the card, so the whole card opens it.
+    <article
       className={cn(
-        'panel group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-3xl text-left transition duration-300 hover:glow motion-safe:hover:-translate-y-1.5',
+        'panel group relative flex h-full w-full flex-col overflow-hidden rounded-3xl text-left transition duration-300 hover:glow motion-safe:hover:-translate-y-1.5 has-[button:focus-visible]:outline-3 has-[button:focus-visible]:outline-solid has-[button:focus-visible]:outline-primary',
         featured && 'lg:grid lg:grid-cols-[1.35fr_1fr]',
       )}
     >
@@ -36,13 +34,17 @@ function Card({ project, featured, onOpen }: { project: Product; featured?: bool
       </span>
       <span className={cn('flex flex-1 flex-col p-5', featured && 'lg:justify-center lg:p-8')}>
         <span className="text-xs text-highlight">{project.category.split(' · ').slice(0, 2).join(' · ')}</span>
-        <span className={cn('mt-1 block font-heading text-2xl leading-tight', featured && 'lg:text-5xl')}>{project.name}</span>
+        <h3 className={cn('mt-1 font-heading text-2xl leading-tight', featured && 'lg:text-5xl')}>
+          <button type="button" onClick={onOpen} aria-haspopup="dialog" className="cursor-pointer text-left outline-none after:absolute after:inset-0 after:z-10">
+            {project.name}
+          </button>
+        </h3>
         <span className="mt-3 text-sm leading-relaxed text-muted-foreground max-sm:line-clamp-3 sm:block">{project.summary}</span>
         <span className="mt-auto flex items-center gap-1 pt-4 text-sm font-semibold text-highlight lg:mt-6 lg:pt-0">
           View details <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
         </span>
       </span>
-    </button>
+    </article>
   )
 }
 
@@ -65,6 +67,19 @@ export function ProjectsSection({ projects }: { projects: Product[] }) {
           </Reveal>
         ))}
       </div>
+      <p className="mt-8 text-center text-sm text-muted-foreground">
+        Read the full case studies:{' '}
+        {projects
+          .filter((project) => project.slug)
+          .map((project, i) => (
+            <span key={project.slug}>
+              {i > 0 && ' · '}
+              <a href={`projects/${project.slug}/`} className="inline-block py-2 font-semibold text-highlight underline underline-offset-4">
+                {project.name} case study
+              </a>
+            </span>
+          ))}
+      </p>
       <ProjectModal projects={projects} index={open} onChange={setOpen} />
     </>
   )

@@ -1,10 +1,11 @@
 import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play, Quote } from 'lucide-react'
-import { motion, useInView, useReducedMotion, type PanInfo } from 'motion/react'
+import { motion, useInView, type PanInfo } from 'motion/react'
 import { useRef, useState } from 'react'
 import { Reveal } from '@/components/motion/reveal'
 import { Section } from '@/components/sections/section'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { useReducedMotion } from '@/lib/use-reduced-motion'
 
 export type Testimonial = { name: string; title: string; linkedin: string; quote: string }
 

@@ -18,6 +18,7 @@ export const profile = {
     'I am a Senior Business Analyst and Technical Project Manager with 4+ years of experience delivering digital products across FinTech, SaaS, AI and Healthcare. My work brings business strategy, technology and cross-functional teams together to deliver web and mobile products.',
     'I have led client discovery, defined product requirements, managed Agile delivery and coordinated releases from initial planning through UAT and deployment. I focus on understanding business challenges, setting clear priorities and helping teams deliver products that meet user needs and business objectives.',
     'I have managed multiple projects at the same time, with teams of 25+ members at peak.',
+    'I am open to technical, IT and software project management, product management, Product Owner, business analysis, technical delivery and Scrum Master roles in Islamabad, Rawalpindi, Lahore, remote, or with international teams.',
   ],
 }
 
@@ -94,6 +95,7 @@ export const experience = [
 export const projects: Product[] = [
   {
     "name": "Mubasher Info",
+    "slug": "mubasher-info",
     "category": "FinTech · Financial Information Platform · Business Analysis & Project Delivery",
     "role": "Senior Business Analyst",
     "cover": "market",
@@ -184,6 +186,7 @@ export const projects: Product[] = [
   },
   {
     "name": "Nexa AI – Industrial Computer Vision & Safety Monitoring",
+    "slug": "nexa-ai",
     "category": "Enterprise AI & SaaS | Industrial Safety",
     "role": "Business Analysis & Project Delivery",
     "cover": "ai",

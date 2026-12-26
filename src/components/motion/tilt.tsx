@@ -1,5 +1,6 @@
-import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
+import { motion, useMotionValue, useSpring } from 'motion/react'
 import type { PointerEvent, ReactNode } from 'react'
+import { useReducedMotion } from '@/lib/use-reduced-motion'
 
 const MAX_DEGREES = 6
 
