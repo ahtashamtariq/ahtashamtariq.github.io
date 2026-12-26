@@ -15,10 +15,10 @@ export const profile = {
   formKey: '2834f412-15ee-42ae-a191-dc7004f4a862',
   photo: 'headshot.webp', // A file in public/.
   about: [
-    'I am a Senior Business Analyst and Technical Project Manager with 4+ years of experience delivering digital products across FinTech, SaaS, AI, Healthcare and E-commerce. My work brings business strategy, technology and cross-functional teams together to deliver web and mobile products.',
-    'I have led client discovery, defined product requirements, managed Agile delivery and coordinated releases from initial planning through UAT and deployment. I focus on understanding business challenges, setting clear priorities and helping teams deliver products that meet user needs and business objectives.',
-    'I have managed multiple projects at the same time, with teams of 25+ members at peak.',
-    'I am open to technical, IT and software project management, product management, Product Owner, business analysis, technical delivery and Scrum Master roles in Islamabad, Rawalpindi, Lahore, remote, or with international teams.',
+    'I am a Senior Business Analyst and Technical Project Manager with 4+ years of experience delivering web and mobile products across FinTech, SaaS, AI, Healthcare and E-commerce.',
+    'At Mubasher Information Group, I support the Mubasher Info revamp across web, Android and iOS. I translate business needs into clear requirements, user stories and acceptance criteria, and coordinate delivery with product, engineering, design, QA and DevOps teams.',
+    'My experience spans client discovery, product roadmaps, backlog prioritization, Agile delivery, risk and dependency management, UAT and release readiness. I have coordinated multiple projects and teams of 25+ members at peak.',
+    'I am interested in Senior Business Analyst, Technical or Software Project Manager, Product Manager, Product Owner and Technical Delivery Manager opportunities in Islamabad, Rawalpindi, Lahore or remote teams.',
   ],
 }
 
@@ -105,7 +105,7 @@ export const projects: Product[] = [
       "Android",
       "iOS"
     ],
-    "summary": "Revamp of a financial information platform with market data, charts, insights and community features across web, Android and iOS.",
+    "summary": "Business analysis and delivery coordination for the Mubasher Info web, Android and iOS revamp, including financial charts, guest journeys and market features.",
     "description": "Mubasher Info is a financial information platform providing market data, stock information, financial charts, market insights and community features.",
     "screens": [
       {
