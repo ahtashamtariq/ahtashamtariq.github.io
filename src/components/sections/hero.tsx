@@ -43,14 +43,14 @@ export function Hero() {
             </span>
           </h1>
           <p style={enter(0.4)} className="hero-enter mx-auto mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground lg:mx-0">
-            I am a Senior Business Analyst and Technical Project Manager in Islamabad, Pakistan, delivering web and mobile products across FinTech, SaaS, AI, and Healthcare.
+            Senior Business Analyst and Technical Project Manager with 4+ years in web and mobile delivery. I turn business requirements into clear product plans and coordinated releases across FinTech, SaaS, AI and Healthcare.
           </p>
           <div style={enter(0.52)} className="hero-enter mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
             <a href="#projects" className="flex items-center gap-1 rounded-full bg-primary px-7 py-3.5 font-semibold text-primary-foreground transition hover:glow motion-safe:hover:-translate-y-0.5">
-              Portfolio <ArrowUpRight aria-hidden className="size-4" />
+              View projects <ArrowUpRight aria-hidden className="size-4" />
             </a>
             <a href="#contact" className="rounded-full border border-primary/40 px-7 py-3.5 font-semibold transition hover:bg-primary/15 motion-safe:hover:-translate-y-0.5">
-              Hire me
+              Contact me
             </a>
             <a href={profile.cv} download className="flex items-center gap-2 rounded-full border border-primary/40 px-7 py-3.5 font-semibold transition hover:bg-primary/15 motion-safe:hover:-translate-y-0.5">
               <Download aria-hidden className="size-4" /> Download CV
